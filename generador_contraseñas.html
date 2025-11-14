@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Generador de Contraseñas Seguras</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+
+        .strength-bar div {
+            transition: all 0.3s ease;
+        }
+
+        .password-container {
+            position: relative;
+        }
+
+        .copy-tooltip {
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .copy-tooltip.show {
+            opacity: 1;
+        }
+
+        @keyframes pulse {
+            0% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.05);
+            }
+
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        .pulse {
+            animation: pulse 0.5s;
+        }
+
+        .slider {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 100%;
+            height: 8px;
+            border-radius: 5px;
+            background: #d1d5db;
+            outline: none;
+        }
+
+        .slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: #3b82f6;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .slider::-webkit-slider-thumb:hover {
+            background: #2563eb;
+            transform: scale(1.1);
+        }
+    </style>
+</head>
+
+<body class="bg-bg-light text-dark font-sans min-h-screen py-8">
+    <!-- Botón de regreso -->
+    <div class="fixed top-4 right-4 z-50">
+        <a href="index.html"
+            class="bg-blue-600 hover:bg-gray-500 text-white font-bold py-3 px-6 rounded-lg transition-colors duration-300 shadow-md">
+            ← Volver al Menú
+        </a>
+    </div>
+
+    <div class="container mx-auto px-4">
+        <div class="bg-white rounded-xl shadow-2xl p-8 max-w-2xl mx-auto">
+            <div class="text-center mb-8">
+                <h1 class="text-3xl font-bold text-blue-600 mb-4">
+                    <i class="fas fa-shield-alt mr-2"></i>
+                    Generador de Contraseñas Seguras
+                </h1>
+                <p class="text-gray-600">Crea contraseñas seguras y únicas para proteger tus cuentas</p>
+            </div>
+
+            <!-- Generador -->
+            <div class="space-y-6">
+                <!-- Contraseña generada -->
+                <div class="password-container bg-gray-50 p-4 rounded-lg border-2 border-blue-100 relative group">
+                    <div id="passwordDisplay" class="text-2xl font-mono text-center p-4 break-all select-all"></div>
+                    <button id="copyButton"
+                        class="absolute right-4 top-1/2 transform -translate-y-1/2 text-blue-500 hover:text-blue-700 transition-colors">
+                        <i class="far fa-copy text-xl"></i>
+                    </button>
+                    <div id="copyTooltip"
+                        class="copy-tooltip absolute right-12 top-1/2 transform -translate-y-1/2 bg-gray-800 text-white px-2 py-1 rounded text-sm">
+                        Copiado!
+                    </div>
+                </div>
+
+                <!-- Medidor de seguridad -->
+                <div class="space-y-2">
+                    <div class="flex justify-between text-sm">
+                        <span>Fortaleza de la contraseña:</span>
+                        <span id="strengthText" class="font-semibold"></span>
+                    </div>
+                    <div class="strength-bar h-2 rounded-full bg-gray-200 overflow-hidden">
+                        <div id="strengthIndicator" class="h-full rounded-full"></div>
+                    </div>
+                </div>
+
+                <!-- Controles -->
+                <form id="passwordForm" class="space-y-6">
+                    <!-- Longitud -->
+                    <div class="space-y-2">
+                        <label class="flex justify-between">
+                            <span class="font-semibold">Longitud:</span>
+                            <span id="lengthValue" class="text-blue-600 font-bold">16</span>
+                        </label>
+                        <input type="range" id="length" class="slider" min="8" max="32" value="16">
+                    </div>
+
+                    <!-- Opciones -->
+                    <div class="grid grid-cols-2 gap-4">
+                        <label
+                            class="flex items-center p-3 bg-gray-50 rounded-lg hover:bg-blue-50 transition-colors cursor-pointer group">
+                            <input type="checkbox" id="lowercase" checked class="form-checkbox text-blue-600 rounded">
+                            <span class="ml-2 group-hover:text-blue-600">
+                                <i class="fas fa-font mr-2"></i>Minúsculas
+                            </span>
+                        </label>
+                        <label
+                            class="flex items-center p-3 bg-gray-50 rounded-lg hover:bg-blue-50 transition-colors cursor-pointer group">
+                            <input type="checkbox" id="uppercase" checked class="form-checkbox text-blue-600 rounded">
+                            <span class="ml-2 group-hover:text-blue-600">
+                                <i class="fas fa-font mr-2"></i>Mayúsculas
+                            </span>
+                        </label>
+                        <label
+                            class="flex items-center p-3 bg-gray-50 rounded-lg hover:bg-blue-50 transition-colors cursor-pointer group">
+                            <input type="checkbox" id="numbers" checked class="form-checkbox text-blue-600 rounded">
+                            <span class="ml-2 group-hover:text-blue-600">
+                                <i class="fas fa-hashtag mr-2"></i>Números
+                            </span>
+                        </label>
+                        <label
+                            class="flex items-center p-3 bg-gray-50 rounded-lg hover:bg-blue-50 transition-colors cursor-pointer group">
+                            <input type="checkbox" id="symbols" checked class="form-checkbox text-blue-600 rounded">
+                            <span class="ml-2 group-hover:text-blue-600">
+                                <i class="fas fa-at mr-2"></i>Símbolos
+                            </span>
+                        </label>
+                    </div>
+
+                    <button type="submit"
+                        class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-6 rounded-lg transition-colors duration-300 shadow-md flex items-center justify-center">
+                        <i class="fas fa-sync-alt mr-2"></i>
+                        Generar Nueva Contraseña
+                    </button>
+                </form>
+
+                <!-- Tips de seguridad -->
+                <div class="mt-8 bg-blue-50 p-4 rounded-lg">
+                    <h3 class="font-bold text-blue-800 mb-2">
+                        <i class="fas fa-lightbulb mr-2"></i>
+                        Tips para contraseñas seguras:
+                    </h3>
+                    <ul class="text-blue-700 space-y-2 text-sm">
+                        <li class="flex items-start">
+                            <i class="fas fa-check-circle mt-1 mr-2"></i>
+                            Usa al menos 12 caracteres para mayor seguridad
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check-circle mt-1 mr-2"></i>
+                            Combina mayúsculas, minúsculas, números y símbolos
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check-circle mt-1 mr-2"></i>
+                            Evita información personal o palabras comunes
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check-circle mt-1 mr-2"></i>
+                            Usa contraseñas diferentes para cada cuenta
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const lengthSlider = document.getElementById('length');
+        const lengthValue = document.getElementById('lengthValue');
+        const passwordDisplay = document.getElementById('passwordDisplay');
+        const strengthIndicator = document.getElementById('strengthIndicator');
+        const strengthText = document.getElementById('strengthText');
+        const copyButton = document.getElementById('copyButton');
+        const copyTooltip = document.getElementById('copyTooltip');
+
+        // Actualizar valor de longitud
+        lengthSlider.addEventListener('input', function () {
+            lengthValue.textContent = this.value;
+        });
+
+        // Función para evaluar la fortaleza de la contraseña
+        function evaluatePasswordStrength(password) {
+            let strength = 0;
+            const checks = {
+                length: password.length >= 12,
+                lowercase: /[a-z]/.test(password),
+                uppercase: /[A-Z]/.test(password),
+                numbers: /\d/.test(password),
+                symbols: /[^A-Za-z0-9]/.test(password)
+            };
+
+            strength += Object.values(checks).filter(Boolean).length;
+
+            let strengthClass, strengthDesc;
+            if (strength <= 2) {
+                strengthClass = 'bg-red-500';
+                strengthDesc = 'Débil';
+            } else if (strength <= 3) {
+                strengthClass = 'bg-yellow-500';
+                strengthDesc = 'Moderada';
+            } else if (strength <= 4) {
+                strengthClass = 'bg-blue-500';
+                strengthDesc = 'Fuerte';
+            } else {
+                strengthClass = 'bg-green-500';
+                strengthDesc = 'Muy Fuerte';
+            }
+
+            return {
+                score: (strength / 5) * 100,
+                class: strengthClass,
+                description: strengthDesc
+            };
+        }
+
+        // Función mejorada para generar contraseña
+        function generatePassword() {
+            const length = parseInt(lengthSlider.value);
+            const useLower = document.getElementById('lowercase').checked;
+            const useUpper = document.getElementById('uppercase').checked;
+            const useNumbers = document.getElementById('numbers').checked;
+            const useSymbols = document.getElementById('symbols').checked;
+
+            // Verificar que al menos una opción está seleccionada
+            if (!useLower && !useUpper && !useNumbers && !useSymbols) {
+                alert('Por favor selecciona al menos un tipo de caracteres');
+                return '';
+            }
+
+            const charSets = {
+                lower: 'abcdefghijklmnopqrstuvwxyz',
+                upper: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ',
+                numbers: '0123456789',
+                symbols: '!@#$%^&*()_+-=[]{}|;:,.<>?'
+            };
+
+            let charset = '';
+            if (useLower) charset += charSets.lower;
+            if (useUpper) charset += charSets.upper;
+            if (useNumbers) charset += charSets.numbers;
+            if (useSymbols) charset += charSets.symbols;
+
+            // Asegurar que la contraseña contiene al menos un carácter de cada tipo seleccionado
+            let password = '';
+            if (useLower) password += charSets.lower[Math.floor(Math.random() * charSets.lower.length)];
+            if (useUpper) password += charSets.upper[Math.floor(Math.random() * charSets.upper.length)];
+            if (useNumbers) password += charSets.numbers[Math.floor(Math.random() * charSets.numbers.length)];
+            if (useSymbols) password += charSets.symbols[Math.floor(Math.random() * charSets.symbols.length)];
+
+            // Completar el resto de la contraseña
+            while (password.length < length) {
+                password += charset[Math.floor(Math.random() * charset.length)];
+            }
+
+            // Mezclar la contraseña
+            return password.split('').sort(() => Math.random() - 0.5).join('');
+        }
+
+        // Función para actualizar la UI
+        function updateUI(password) {
+            if (!password) return;
+
+            passwordDisplay.textContent = password;
+            passwordDisplay.classList.add('pulse');
+            setTimeout(() => passwordDisplay.classList.remove('pulse'), 500);
+
+            const strength = evaluatePasswordStrength(password);
+            strengthIndicator.style.width = strength.score + '%';
+            strengthIndicator.className = `h-full rounded-full transition-all duration-500 ${strength.class}`;
+            strengthText.textContent = strength.description;
+        }
+
+        // Evento de formulario
+        document.getElementById('passwordForm').addEventListener('submit', function (e) {
+            e.preventDefault();
+            const password = generatePassword();
+            updateUI(password);
+        });
+
+        // Funcionalidad de copiar
+        copyButton.addEventListener('click', async function () {
+            const password = passwordDisplay.textContent;
+            if (!password) return;
+
+            try {
+                await navigator.clipboard.writeText(password);
+                copyTooltip.classList.add('show');
+                setTimeout(() => copyTooltip.classList.remove('show'), 2000);
+            } catch (err) {
+                alert('Error al copiar la contraseña');
+            }
+        });
+
+        // Generar contraseña inicial
+        updateUI(generatePassword());
+    </script>
+</body>
+
+</html>

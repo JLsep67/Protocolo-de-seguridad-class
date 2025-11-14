@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Infografía: El Ciber-Escudo Diario</title>
+        <!-- External Libraries -->
+        <script src="https://cdn.tailwindcss.com"></script>
+        <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap" rel="stylesheet">
+
+        <!-- Tailwind Custom Config -->
+        <script>
+            tailwind.config = {
+                theme: {
+                    extend: {
+                        colors: {
+                            'primary': '#00A8E8',
+                            'secondary': '#007EA7',
+                            'accent': '#FF8C42',
+                            'dark': '#003459',
+                            'light': '#FFFFFF',
+                            'bg-light': '#F8F9FA'
+                        },
+                        fontFamily: {
+                            sans: ['Inter', 'sans-serif'],
+                        }
+                    }
+                }
+            }
+        </script>
+
+        <!-- Custom Styles -->
+        <style>
+            .chart-container {
+                position: relative;
+                width: 100%;
+                max-width: 600px;
+                margin-left: auto;
+                margin-right: auto;
+                height: 300px;
+                max-height: 400px;
+            }
+            @media (min-width: 768px) {
+                .chart-container {
+                    height: 400px;
+                }
+            }
+        </style>
+    <!-- Confirmación: No se utilizó Mermaid JS ni SVG en este documento. Todos los gráficos son Canvas (Chart.js) o HTML/Tailwind. -->
+</head>
+<body class="bg-bg-light text-dark font-sans">
+
+    <header class="bg-dark text-light p-6 shadow-xl sticky top-0 z-50">
+        <h1 class="text-2xl md:text-4xl font-black text-center">El Ciber-Escudo Diario: Una Guía Visual</h1>
+    </header>
+
+    <main class="max-w-7xl mx-auto p-4 md:p-8">
+
+        <!-- Sección de Herramientas Interactivas Didácticas -->
+        <section id="didactic-tools" class="mb-12">
+            <h2 class="text-3xl font-bold text-primary mb-4 text-center">Herramientas Interactivas</h2>
+            <p class="text-lg text-secondary mb-8 text-center max-w-3xl mx-auto">
+                Refuerza tu aprendizaje con estas opciones prácticas y didácticas:
+            </p>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <a href="mini_quiz.html" class="bg-light rounded-lg shadow-md p-6 text-center transition-all duration-300 hover:shadow-xl hover:scale-105 block">
+                    <span class="text-5xl" role="img" aria-label="quiz">📝</span>
+                    <h3 class="text-xl font-bold text-dark mt-3 mb-2">Mini Quiz</h3>
+                    <p class="text-secondary">Pon a prueba tus conocimientos básicos de ciberseguridad.</p>
+                </a>
+                <a href="simulador_phishing.html" class="bg-light rounded-lg shadow-md p-6 text-center transition-all duration-300 hover:shadow-xl hover:scale-105 block">
+                    <span class="text-5xl" role="img" aria-label="phishing">🎣</span>
+                    <h3 class="text-xl font-bold text-dark mt-3 mb-2">Simulador de Phishing</h3>
+                    <p class="text-secondary">Aprende a identificar correos sospechosos y evita caer en trampas.</p>
+                </a>
+                <a href="generador_contraseñas.html" class="bg-light rounded-lg shadow-md p-6 text-center transition-all duration-300 hover:shadow-xl hover:scale-105 block">
+                    <span class="text-5xl" role="img" aria-label="contraseña">🔒</span>
+                    <h3 class="text-xl font-bold text-dark mt-3 mb-2">Generador de Contraseñas</h3>
+                    <p class="text-secondary">Crea contraseñas seguras y fortalece tu protección digital.</p>
+                </a>
+            </div>
+        </section>
+
+        <section id="intro" class="mb-12">
+            <div class="bg-light rounded-lg shadow-lg p-6 md:p-8">
+                <h2 class="text-3xl font-bold text-primary mb-4">Protege tu Vida Digital en 15 Minutos</h2>
+                <p class="text-lg text-secondary">
+                    Bienvenido al protocolo "Ciber-Escudo Diario". Esta infografía interactiva desglosa nuestra estrategia para empoderar a usuarios casuales, familias y cualquier persona que quiera navegar de forma más segura. El objetivo no es asustar, sino *motivar* a través de la simplicidad y la práctica.
+                </p>
+            </div>
+        </section>
+
+        <section id="themes" class="mb-12">
+            <h2 class="text-3xl font-bold text-primary mb-4 text-center">1. El Núcleo: ¿Qué Aprenderás?</h2>
+            <p class="text-lg text-secondary mb-8 text-center max-w-3xl mx-auto">
+                El protocolo se basa en 5 temas clave. No son técnicos, sino analogías de la vida real para que la ciberseguridad sea fácil de recordar. El siguiente gráfico muestra cómo estos 5 pilares forman un "escudo" completo.
+            </p>
+            
+            <div class="bg-light rounded-lg shadow-lg p-6 md:p-8 mb-8">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+                    <div>
+                        <h3 class="text-2xl font-bold text-dark mb-3">Los 5 Pilares del Ciber-Escudo</h3>
+                        <p class="text-secondary mb-4">Cada tema representa una parte igual e indispensable de tu protección diaria. Juntos, crean una defensa robusta contra las amenazas más comunes.</p>
+                        <ul class="list-disc list-inside text-secondary space-y-2">
+                            <li><span class="font-bold text-dark">Contraseñas Seguras:</span> La cerradura de tu casa digital.</li>
+                            <li><span class="font-bold text-dark">Phishing:</span> El arte de desconfiar de extraños disfrazados.</li>
+                            <li><span class="font-bold text-dark">Doble Factor (2FA):</span> La llave extra que solo tú tienes.</li>
+                            <li><span class="font-bold text-dark">Higiene de Apps:</span> No dar permisos innecesarios.</li>
+                            <li><span class="font-bold text-dark">Actualizaciones:</span> "Reparar" las cerraduras antes de que fallen.</li>
+                        </ul>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="themesDonutChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-6">
+                <div class="bg-light rounded-lg shadow-md p-6 text-center transition-all duration-300 hover:shadow-xl hover:scale-105">
+                    <span class="text-5xl" role="img" aria-label="key">🔑</span>
+                    <h4 class="text-xl font-bold text-dark mt-3">Contraseñas</h4>
+                </div>
+                <div class="bg-light rounded-lg shadow-md p-6 text-center transition-all duration-300 hover:shadow-xl hover:scale-105">
+                    <span class="text-5xl" role="img" aria-label="fishing rod">🎣</span>
+                    <h4 class="text-xl font-bold text-dark mt-3">Phishing</h4>
+                </div>
+                <div class="bg-light rounded-lg shadow-md p-6 text-center transition-all duration-300 hover:shadow-xl hover:scale-105">
+                    <span class="text-5xl" role="img" aria-label="smartphone">📱</span>
+                    <h4 class="text-xl font-bold text-dark mt-3">2FA</h4>
+                </div>
+                <div class="bg-light rounded-lg shadow-md p-6 text-center transition-all duration-300 hover:shadow-xl hover:scale-105">
+                    <span class="text-5xl" role="img" aria-label="gear">⚙</span>
+                    <h4 class="text-xl font-bold text-dark mt-3">Apps</h4>
+                </div>
+                <div class="bg-light rounded-lg shadow-md p-6 text-center transition-all duration-300 hover:shadow-xl hover:scale-105">
+                    <span class="text-5xl" role="img" aria-label="arrow up">⬆</span>
+                    <h4 class="text-xl font-bold text-dark mt-3">Actualizar</h4>
+                </div>
+            </div>
+        </section>
+
+        <section id="formats" class="mb-12">
+            <h2 class="text-3xl font-bold text-primary mb-4 text-center">2. La Práctica: ¿Cómo Aprenderás?</h2>
+            <p class="text-lg text-secondary mb-8 text-center max-w-3xl mx-auto">
+                El conocimiento pasivo no es suficiente. El protocolo se basa en 3 formatos interactivos diseñados para afianzar el conocimiento a través de la acción y la retroalimentación inmediata.
+            </p>
+            
+            <div class="bg-light rounded-lg shadow-lg p-6 md:p-8">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+                    <div class="order-2 md:order-1">
+                        <div class="chart-container">
+                            <canvas id="formatsRadarChart"></canvas>
+                        </div>
+                    </div>
+                    <div class="order-1 md:order-2">
+                        <h3 class="text-2xl font-bold text-dark mb-3">Formatos de Aprendizaje Activo</h3>
+                        <p class="text-secondary mb-4">Comparamos nuestros 3 formatos interactivos en tres ejes clave:
+                            <br>
+                            - <span class="font-bold">Interactividad:</span> Nivel de participación del usuario.
+                            <br>
+                            - <span class="font-bold">Contexto Real:</span> Cuán similar es a una situación de la vida real.
+                            <br>
+                            - <span class="font-bold">Personalización:</span> Capacidad de adaptarse a las dudas del usuario.
+                        </p>
+                        <p class="text-secondary">
+                            El <span class="font-bold text-dark">Cazador de Phishing</span> destaca en simular el contexto real, mientras que el <span class="font-bold text-dark">Tutor Digital</span> ofrece la máxima personalización.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="delivery" class="mb-12">
+            <h2 class="text-3xl font-bold text-primary mb-4 text-center">3. El Alcance: ¿Dónde lo Encontrarás?</h2>
+            <p class="text-lg text-secondary mb-8 text-center max-w-3xl mx-auto">
+                Un buen protocolo debe ser accesible. Hemos diseñado 3 ideas de presentación para llevar el "Ciber-Escudo" al público dondequiera que esté, equilibrando el alcance masivo con el aprendizaje profundo.
+            </p>
+
+            <div class="bg-light rounded-lg shadow-lg p-6 md:p-8">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+                    <div>
+                        <h3 class="text-2xl font-bold text-dark mb-3">Canales de Distribución</h3>
+                        <p class="text-secondary mb-4">El gráfico compara el alcance potencial de cada formato. La <span class="font-bold text-dark">Web Interactiva</span> (Microaprendizaje) tiene el mayor alcance potencial debido a su bajo esfuerzo de entrada.
+                        <br><br>
+                        En contraste, el <span class="font-bold text-dark">Taller Virtual</span> (Conexión Humana) tiene un alcance menor pero genera una mayor confianza y contextualización.</p>
+                        <p class="text-secondary">La <span class="font-bold text-dark">Micro-App Móvil</span> se sitúa en un punto intermedio, enfocándose en la creación de hábitos a largo plazo.</p>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="deliveryBarChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="journey" class="mb-12">
+            <h2 class="text-3xl font-bold text-primary mb-4 text-center">4. La Experiencia: El Viaje del Usuario</h2>
+            <p class="text-lg text-secondary mb-8 text-center max-w-3xl mx-auto">
+                Estos elementos no son islas. Están diseñados para conectarse en un viaje de aprendizaje coherente que lleva al usuario de la teoría a la práctica y al refuerzo constante.
+            </p>
+
+            <div class="bg-light rounded-lg shadow-lg p-6 md:p-8 overflow-x-auto">
+                <h3 class="text-2xl font-bold text-dark mb-6 text-center">Flujo de Aprendizaje "Héroe Digital"</h3>
+                <div class="flex flex-col md:flex-row items-center justify-center gap-4 md:gap-0 w-full">
+                    
+                    <div class="shrink-0 bg-white shadow-md rounded-lg p-6 border-l-4 border-primary w-64 text-center">
+                        <span class="text-4xl" role="img" aria-label="coffee">☕</span>
+                        <h4 class="text-lg font-bold text-dark mt-2">1. Taller Virtual</h4>
+                        <p class="text-sm text-secondary">Introducción al tema (ej. Phishing) en un entorno de confianza.</p>
+                    </div>
+                    
+                    <div class="text-4xl font-bold text-primary transform -rotate-90 md:rotate-0 px-4">→</div>
+                    
+                    <div class="shrink-0 bg-white shadow-md rounded-lg p-6 border-l-4 border-accent w-64 text-center">
+                        <span class="text-4xl" role="img" aria-label="mouse pointer">🖱</span>
+                        <h4 class="text-lg font-bold text-dark mt-2">2. Web Interactiva</h4>
+                        <p class="text-sm text-secondary">Práctica inmediata con la simulación "Cazador de Phishing".</s p>
+                    </div>
+
+                    <div class="text-4xl font-bold text-primary transform -rotate-90 md:rotate-0 px-4">→</div>
+
+                    <div class="shrink-0 bg-white shadow-md rounded-lg p-6 border-l-4 border-secondary w-64 text-center">
+                        <span class="text-4xl" role="img" aria-label="calendar">📅</span>
+                        <h4 class="text-lg font-bold text-dark mt-2">3. Micro-App</h4>
+                        <p class="text-sm text-secondary">Refuerzo diario con desafíos y quizzes para crear el hábito.</p>
+                    </div>
+
+                    <div class="text-4xl font-bold text-primary transform -rotate-90 md:rotate-0 px-4">→</div>
+
+                    <div class="shrink-0 bg-white shadow-md rounded-lg p-6 border-l-4 border-dark w-64 text-center">
+                        <span class="text-4xl" role="img" aria-label="speech bubble">💬</span>
+                        <h4 class="text-lg font-bold text-dark mt-2">4. Soporte</h4>
+                        <p class="text-sm text-secondary">El Chatbot Tutor resuelve dudas en cualquier momento.</p>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-dark text-light p-6 mt-12 text-center">
+        <p>© 2025 Protocolo Ciber-Escudo. Empoderando tu vida digital.</p>
+    </footer>
+
+        <!-- Main JS: Chart.js and helpers -->
+        <script>
+            window.onload = function () {
+                // Helper: Split long labels for charts
+                const processLabel = (label) => {
+                    if (typeof label !== 'string' || label.length <= 16) return label;
+                    const words = label.split(' ');
+                    const lines = [];
+                    let currentLine = '';
+                    for (const word of words) {
+                        if ((currentLine + word).length > 16) {
+                            lines.push(currentLine.trim());
+                            currentLine = word + ' ';
+                        } else {
+                            currentLine += word + ' ';
+                        }
+                    }
+                    lines.push(currentLine.trim());
+                    return lines;
+                };
+
+                // Tooltip: Multiline for chart labels
+                const multilineTooltipTitle = function(tooltipItems) {
+                    const item = tooltipItems[0];
+                    let label = item.chart.data.labels[item.dataIndex];
+                    return Array.isArray(label) ? label.join(' ') : label;
+                };
+
+                // Shared chart options
+                const sharedChartOptions = {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        tooltip: {
+                            callbacks: { title: multilineTooltipTitle },
+                            backgroundColor: '#003459',
+                            titleColor: '#FFFFFF',
+                            bodyColor: '#FFFFFF',
+                            padding: 10
+                        },
+                        legend: {
+                            labels: { color: '#003459' }
+                        }
+                    }
+                };
+
+                // Chart 1: Donut (Themes)
+                const themesDonutCtx = document.getElementById('themesDonutChart')?.getContext('2d');
+                if (themesDonutCtx) {
+                    new Chart(themesDonutCtx, {
+                        type: 'doughnut',
+                        data: {
+                            labels: [
+                                processLabel('Contraseña Segura'),
+                                processLabel('Phishing'),
+                                processLabel('Doble Factor (2FA)'),
+                                processLabel('Higiene de Apps'),
+                                processLabel('Actualizaciones')
+                            ],
+                            datasets: [{
+                                label: 'Pilares del Ciber-Escudo',
+                                data: [1, 1, 1, 1, 1],
+                                backgroundColor: ['#00A8E8', '#FF8C42', '#007EA7', '#FFD34E', '#003459'],
+                                borderColor: '#F8F9FA',
+                                borderWidth: 4
+                            }]
+                        },
+                        options: {
+                            ...sharedChartOptions,
+                            cutout: '70%',
+                        }
+                    });
+                }
+
+                // Chart 2: Radar (Formats)
+                const formatsRadarCtx = document.getElementById('formatsRadarChart')?.getContext('2d');
+                if (formatsRadarCtx) {
+                    new Chart(formatsRadarCtx, {
+                        type: 'radar',
+                        data: {
+                            labels: ['Interactividad', 'Contexto Real', 'Personalización'],
+                            datasets: [
+                                {
+                                    label: 'Cazador de Phishing',
+                                    data: [9, 9, 6],
+                                    fill: true,
+                                    backgroundColor: 'rgba(255, 140, 66, 0.2)',
+                                    borderColor: '#FF8C42',
+                                    pointBackgroundColor: '#FF8C42',
+                                    pointBorderColor: '#fff',
+                                    pointHoverBackgroundColor: '#fff',
+                                    pointHoverBorderColor: '#FF8C42'
+                                },
+                                {
+                                    label: 'Tutor Digital (Chatbot)',
+                                    data: [8, 7, 10],
+                                    fill: true,
+                                    backgroundColor: 'rgba(0, 168, 232, 0.2)',
+                                    borderColor: '#00A8E8',
+                                    pointBackgroundColor: '#00A8E8',
+                                    pointBorderColor: '#fff',
+                                    pointHoverBackgroundColor: '#fff',
+                                    pointHoverBorderColor: '#00A8E8'
+                                },
+                                {
+                                    label: 'Muro de Contraseñas',
+                                    data: [7, 4, 7],
+                                    fill: true,
+                                    backgroundColor: 'rgba(0, 126, 167, 0.2)',
+                                    borderColor: '#007EA7',
+                                    pointBackgroundColor: '#007EA7',
+                                    pointBorderColor: '#fff',
+                                    pointHoverBackgroundColor: '#fff',
+                                    pointHoverBorderColor: '#007EA7'
+                                }
+                            ]
+                        },
+                        options: {
+                            ...sharedChartOptions,
+                            scales: {
+                                r: {
+                                    beginAtZero: true,
+                                    max: 10,
+                                    grid: { color: '#D1D1D1' },
+                                    angleLines: { color: '#D1D1D1' },
+                                    pointLabels: {
+                                        color: '#003459',
+                                        font: { size: 14 }
+                                    }
+                                }
+                            }
+                        }
+                    });
+                }
+
+                // Chart 3: Bar (Delivery)
+                const deliveryBarCtx = document.getElementById('deliveryBarChart')?.getContext('2d');
+                if (deliveryBarCtx) {
+                    new Chart(deliveryBarCtx, {
+                        type: 'bar',
+                        data: {
+                            labels: [
+                                processLabel('Web Interactiva "Minuto de Seguridad"'),
+                                processLabel('Micro-App Móvil "Refuerzo Diario"'),
+                                processLabel('Taller Virtual "Café y Ciberseguridad"')
+                            ],
+                            datasets: [{
+                                label: 'Alcance Potencial (Usuarios Estimados)',
+                                data: [850, 400, 150],
+                                backgroundColor: ['#00A8E8', '#FF8C42', '#007EA7'],
+                                borderRadius: 4
+                            }]
+                        },
+                        options: {
+                            ...sharedChartOptions,
+                            indexAxis: 'y',
+                            scales: {
+                                x: {
+                                    beginAtZero: true,
+                                    grid: { display: false },
+                                    ticks: { color: '#003459' }
+                                },
+                                y: {
+                                    grid: { display: false },
+                                    ticks: { color: '#003459' }
+                                }
+                            }
+                        }
+                    });
+                }
+            };
+        </script>
+</body>
+</html>

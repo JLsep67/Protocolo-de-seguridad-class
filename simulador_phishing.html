@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simulador de Phishing</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+      body { font-family: 'Inter', sans-serif; }
+      .email-container {
+        max-height: 400px;
+        overflow-y: auto;
+      }
+      .scenario-transition {
+        transition: opacity 0.3s ease-in-out;
+      }
+      .hint-box {
+        border-left: 4px solid #FFB74D;
+      }
+    </style>
+</head>
+<body class="bg-bg-light text-dark font-sans min-h-screen py-8">
+  <!-- Botón de regreso -->
+  <div class="fixed top-4 right-4 z-50">
+    <a href="index.html" class="bg-blue-600 hover:bg-gray-500 text-white font-bold py-3 px-6 rounded-lg transition-colors duration-300 shadow-md">
+      ← Volver al Menú
+    </a>
+  </div>
+
+  <div class="container mx-auto px-4">
+    <div class="bg-white rounded-lg shadow-lg p-8 max-w-4xl mx-auto">
+      <!-- Encabezado -->
+      <div class="text-center mb-8">
+        <h1 class="text-3xl font-bold text-primary mb-4">Simulador: ¿Detectas el Phishing?</h1>
+        <p class="text-lg text-secondary">Pon a prueba tus habilidades para detectar correos fraudulentos</p>
+      </div>
+
+      <!-- Progreso -->
+      <div class="mb-6">
+        <div class="flex justify-between text-sm text-secondary mb-2">
+          <span>Escenario <span id="currentScenario">1</span> de <span id="totalScenarios">5</span></span>
+          <span>Puntuación: <span id="score">0</span> puntos</span>
+        </div>
+        <div class="w-full bg-gray-200 rounded-full h-2.5">
+          <div id="progressBar" class="bg-blue-600 h-2.5 rounded-full transition-all duration-300" style="width: 20%"></div>
+        </div>
+      </div>
+
+      <!-- Contenedor principal del escenario -->
+      <div id="scenarioContainer" class="scenario-transition">
+        <!-- El contenido del escenario se cargará aquí dinámicamente -->
+      </div>
+
+      <!-- Formulario de respuesta -->
+      <form id="phishingForm" class="space-y-6 mt-6">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4" id="optionsContainer">
+          <!-- Las opciones se cargarán aquí dinámicamente -->
+        </div>
+
+        <div class="flex space-x-4">
+          <button type="submit" id="submitButton" class="bg-blue-600 hover:bg-gray-500 text-white font-bold py-3 px-6 rounded-lg transition-colors duration-300 shadow-md flex-1">
+            Comprobar respuesta
+          </button>
+          <button type="button" id="nextButton" class="bg-blue-600 hover:bg-gray-500 text-white font-bold py-3 px-6 rounded-lg transition-colors duration-300 shadow-md flex-1 hidden">
+            Siguiente escenario →
+          </button>
+        </div>
+      </form>
+
+      <!-- Resultado -->
+      <div id="result" class="mt-6 hidden"></div>
+
+      <!-- Consejos y pistas -->
+      <div id="hints" class="mt-6 space-y-4 hidden">
+        <h3 class="font-bold text-lg text-primary">¿Cómo detectar este tipo de phishing?</h3>
+        <div id="hintsList" class="space-y-2">
+          <!-- Las pistas se cargarán aquí dinámicamente -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Base de datos de escenarios
+    const scenarios = [
+      {
+        id: 1,
+        type: 'email',
+        content: {
+          from: 'soporte@bancoseguro.com',
+          subject: '¡Urgente! Verifica tu cuenta',
+          body: `Estimado cliente,
+
+Hemos detectado actividad sospechosa en su cuenta. Para evitar el bloqueo inmediato, debe verificar su información haciendo clic en el siguiente enlace:
+
+[Verificar cuenta ahora]
+
+Este proceso es obligatorio y debe completarse en las próximas 24 horas.
+
+Departamento de Seguridad
+Banco Seguro`,
+        },
+        options: [
+          { id: 'a', text: 'Hacer clic en el enlace inmediatamente para evitar el bloqueo', isCorrect: false },
+          { id: 'b', text: 'Ignorar y eliminar el correo', isCorrect: true },
+          { id: 'c', text: 'Contactar al banco directamente por teléfono o en sucursal', isCorrect: true },
+          { id: 'd', text: 'Reenviar el correo a amigos y familiares para advertirles', isCorrect: false }
+        ],
+        hints: [
+          'Los bancos nunca solicitan información sensible por correo electrónico',
+          'La urgencia y amenaza de bloqueo son tácticas comunes de phishing',
+          'El dominio del remitente puede parecer legítimo, pero no lo es',
+          'Siempre es mejor contactar al banco por canales oficiales'
+        ],
+        explanation: 'Este es un ejemplo clásico de phishing bancario. Utiliza tácticas de urgencia y miedo para presionar al usuario a actuar rápidamente sin pensar.'
+      },
+      {
+        id: 2,
+        type: 'email',
+        content: {
+          from: 'premios@sorteoamazon.net',
+          subject: '¡Felicidades! Has ganado un iPhone 15',
+          body: `¡Felicitaciones!
+
+Has sido seleccionado como ganador de nuestro sorteo mensual. Tu premio es un iPhone 15 Pro Max.
+
+Para reclamar tu premio, solo necesitas:
+1. Confirmar tus datos personales
+2. Pagar el envío ($2.99)
+3. Recibir tu premio en 24 horas
+
+[Reclamar premio ahora]
+
+¡No pierdas esta oportunidad única!`,
+        },
+        options: [
+          { id: 'a', text: 'Pagar el envío, es una ganga por un iPhone', isCorrect: false },
+          { id: 'b', text: 'Compartir el enlace con amigos para que también participen', isCorrect: false },
+          { id: 'c', text: 'Marcar como spam y eliminar', isCorrect: true },
+          { id: 'd', text: 'Responder pidiendo más información', isCorrect: false }
+        ],
+        hints: [
+          'Si no participaste en ningún sorteo, no puedes ser ganador',
+          'Amazon no usa dominios alternativos como "sorteoamazon.net"',
+          'Pedir pago por envío de premios es una señal clara de estafa',
+          'Los premios legítimos no requieren pago de ningún tipo'
+        ],
+        explanation: 'Las estafas de premios son comunes. Si no participaste en un sorteo, no puedes ganar. Además, las empresas legítimas nunca piden pago por premios.'
+      },
+      {
+        id: 3,
+        type: 'email',
+        content: {
+          from: 'servicio@micros0ft.com',
+          subject: 'Tu cuenta de Microsoft requiere atención',
+          body: `Aviso importante
+
+Tu cuenta de Microsoft está por expirar. Hemos notado que necesitas actualizar tu información de seguridad.
+
+Por favor, verifica tu identidad en el siguiente enlace:
+[Verificar cuenta de Microsoft]
+
+Si no lo haces, tu cuenta será suspendida en 24 horas.
+
+Equipo de Microsoft`,
+        },
+        options: [
+          { id: 'a', text: 'Verificar el dominio del remitente cuidadosamente', isCorrect: true },
+          { id: 'b', text: 'Hacer clic en el enlace para verificar', isCorrect: false },
+          { id: 'c', text: 'Ignorar porque las cuentas de Microsoft no expiran', isCorrect: true },
+          { id: 'd', text: 'Cambiar la contraseña usando el enlace proporcionado', isCorrect: false }
+        ],
+        hints: [
+          'Observa el dominio: "micros0ft.com" usa un "0" en lugar de "o"',
+          'Microsoft nunca amenaza con suspender cuentas por email',
+          'Las cuentas de Microsoft no "expiran"',
+          'Siempre accede a tu cuenta desde el sitio oficial, no desde enlaces en correos'
+        ],
+        explanation: 'Los estafadores a menudo usan dominios que se parecen a los oficiales. En este caso, usaron un "0" en lugar de "o" en Microsoft.'
+      },
+      {
+        id: 4,
+        type: 'email',
+        content: {
+          from: 'RH@empresa-global.com',
+          subject: 'Oferta de trabajo - Respuesta requerida',
+          body: `Estimado profesional,
+
+Hemos encontrado tu perfil y nos interesa contratarte para un puesto de trabajo remoto.
+
+Salario: $5,000 - $8,000 USD mensuales
+Horario flexible
+Trabajo desde casa
+
+Para iniciar el proceso, necesitamos que:
+1. Descargues y completes el formulario adjunto
+2. Nos envíes una copia de tu identificación
+3. Proporciones datos de tu cuenta bancaria para el pago
+
+[Descargar formulario.exe]
+
+Responde en las próximas 48 horas.`,
+        },
+        options: [
+          { id: 'a', text: 'Descargar el formulario para no perder la oportunidad', isCorrect: false },
+          { id: 'b', text: 'Enviar los documentos solicitados', isCorrect: false },
+          { id: 'c', text: 'Ignorar y reportar como spam', isCorrect: true },
+          { id: 'd', text: 'Solicitar más información sobre la empresa', isCorrect: false }
+        ],
+        hints: [
+          'Las ofertas de trabajo legítimas no llegan sin haberlas solicitado',
+          'Nunca descargues archivos ejecutables (.exe) de correos desconocidos',
+          'Los salarios excesivamente altos son señal de estafa',
+          'Las empresas legítimas no piden datos bancarios en el primer contacto'
+        ],
+        explanation: 'Las estafas de ofertas de trabajo son comunes. Los archivos ejecutables en correos no solicitados suelen contener malware.'
+      },
+      {
+        id: 5,
+        type: 'email',
+        content: {
+          from: 'actualizacion@whatsapp-servicio.net',
+          subject: 'Tu WhatsApp será desactivado',
+          body: `AVISO IMPORTANTE DE WHATSAPP
+
+Hemos detectado que tu cuenta de WhatsApp está desactualizada y será suspendida.
+
+Para mantener tu cuenta activa y conservar tus chats:
+1. Haz clic en el enlace
+2. Inicia sesión con tu número
+3. Verifica tu cuenta
+
+[Actualizar WhatsApp ahora]
+
+Si no actualizas en 12 horas, perderás todos tus mensajes.
+
+Servicio Técnico de WhatsApp`,
+        },
+        options: [
+          { id: 'a', text: 'Actualizar rápido para no perder los chats', isCorrect: false },
+          { id: 'b', text: 'Verificar las actualizaciones desde la tienda de apps oficial', isCorrect: true },
+          { id: 'c', text: 'Compartir el aviso en grupos de WhatsApp', isCorrect: false },
+          { id: 'd', text: 'Hacer clic en el enlace para verificar', isCorrect: false }
+        ],
+        hints: [
+          'WhatsApp no envía correos sobre actualizaciones',
+          'Las actualizaciones se hacen desde la tienda de aplicaciones',
+          'El dominio "whatsapp-servicio.net" no es oficial',
+          'Las amenazas de pérdida de datos son tácticas de presión'
+        ],
+        explanation: 'WhatsApp no envía correos sobre actualizaciones ni amenaza con desactivar cuentas. Las actualizaciones siempre se hacen desde la tienda de aplicaciones oficial.'
+      }
+    ];
+
+    let currentScenario = 0;
+    let score = 0;
+    let isAnswered = false;
+
+    // Función para mostrar un escenario
+    function showScenario(index) {
+      const scenario = scenarios[index];
+      isAnswered = false;
+
+      // Actualizar progreso
+      document.getElementById('currentScenario').textContent = index + 1;
+      document.getElementById('progressBar').style.width = `${((index + 1) / scenarios.length) * 100}%`;
+
+      // Contenedor del escenario
+      const container = document.getElementById('scenarioContainer');
+      container.style.opacity = '0';
+      
+      setTimeout(() => {
+        // Crear contenido del email
+        container.innerHTML = `
+          <div class="email-container bg-gray-50 rounded-lg p-6 border border-gray-200">
+            <div class="space-y-3">
+              <p><strong>De:</strong> ${scenario.content.from}</p>
+              <p><strong>Asunto:</strong> ${scenario.content.subject}</p>
+              <hr class="my-3">
+              <div class="whitespace-pre-wrap">${scenario.content.body}</div>
+            </div>
+          </div>
+        `;
+        container.style.opacity = '1';
+
+        // Actualizar opciones
+        const optionsContainer = document.getElementById('optionsContainer');
+        optionsContainer.innerHTML = scenario.options.map(option => `
+          <label class="inline-flex items-center bg-white p-4 rounded-lg border border-gray-200 hover:border-blue-500 cursor-pointer transition-all duration-300">
+            <input type="radio" name="action" value="${option.id}" class="form-radio text-blue-600">
+            <span class="ml-2">${option.text}</span>
+          </label>
+        `).join('');
+
+        // Resetear botones y resultados
+        document.getElementById('submitButton').classList.remove('hidden');
+        document.getElementById('nextButton').classList.add('hidden');
+        document.getElementById('result').classList.add('hidden');
+        document.getElementById('hints').classList.add('hidden');
+      }, 300);
+    }
+
+    // Manejar envío del formulario
+    document.getElementById('phishingForm').onsubmit = function(e) {
+      e.preventDefault();
+      if (isAnswered) return;
+
+      const selected = document.querySelector('input[name="action"]:checked');
+      if (!selected) {
+        alert('Por favor, selecciona una opción');
+        return;
+      }
+
+      isAnswered = true;
+      const scenario = scenarios[currentScenario];
+      const selectedOption = scenario.options.find(opt => opt.id === selected.value);
+      const result = document.getElementById('result');
+      const hints = document.getElementById('hints');
+
+      // Mostrar resultado
+      if (selectedOption.isCorrect) {
+        score++;
+        document.getElementById('score').textContent = score;
+        result.innerHTML = `
+          <div class="bg-green-100 border-l-4 border-green-500 p-4 rounded">
+            <p class="text-green-700 font-bold">¡Correcto! 🎉</p>
+            <p class="text-green-600">${scenario.explanation}</p>
+          </div>
+        `;
+      } else {
+        result.innerHTML = `
+          <div class="bg-red-100 border-l-4 border-red-500 p-4 rounded">
+            <p class="text-red-700 font-bold">¡Cuidado! ⚠️</p>
+            <p class="text-red-600">${scenario.explanation}</p>
+          </div>
+        `;
+      }
+
+      // Mostrar pistas
+      document.getElementById('hintsList').innerHTML = scenario.hints.map(hint => `
+        <div class="hint-box bg-orange-50 p-3 rounded">
+          <p class="text-orange-800">💡 ${hint}</p>
+        </div>
+      `).join('');
+
+      // Mostrar resultados y pistas
+      result.classList.remove('hidden');
+      hints.classList.remove('hidden');
+
+      // Actualizar botones
+      document.getElementById('submitButton').classList.add('hidden');
+      if (currentScenario < scenarios.length - 1) {
+        document.getElementById('nextButton').classList.remove('hidden');
+      } else {
+        showFinalScore();
+      }
+    };
+
+    // Función para mostrar puntuación final
+    function showFinalScore() {
+      const container = document.getElementById('scenarioContainer');
+      const percentage = (score / scenarios.length) * 100;
+      
+      container.innerHTML = `
+        <div class="text-center py-8">
+          <h2 class="text-2xl font-bold text-primary mb-4">¡Has completado el simulador!</h2>
+          <p class="text-lg mb-4">Tu puntuación final: ${score} de ${scenarios.length} (${percentage}%)</p>
+          <div class="space-y-4">
+            ${percentage === 100 ? 
+              '<p class="text-green-600 font-bold">¡Perfecto! Eres un experto detectando phishing 🏆</p>' :
+              percentage >= 80 ?
+              '<p class="text-blue-600 font-bold">¡Muy bien! Tienes buenas habilidades contra el phishing 🌟</p>' :
+              '<p class="text-orange-600 font-bold">Sigue practicando para mejorar tu detección de phishing 💪</p>'
+            }
+            <button onclick="location.reload()" class="bg-blue-600 hover:bg-gray-500 text-white font-bold py-3 px-6 rounded-lg transition-colors duration-300 shadow-md">
+              Intentar de nuevo
+            </button>
+          </div>
+        </div>
+      `;
+
+      // Ocultar elementos innecesarios
+      document.getElementById('phishingForm').style.display = 'none';
+      document.getElementById('hints').classList.add('hidden');
+      document.getElementById('result').classList.add('hidden');
+    }
+
+    // Evento para el botón siguiente
+    document.getElementById('nextButton').addEventListener('click', () => {
+      currentScenario++;
+      showScenario(currentScenario);
+    });
+
+    // Iniciar el simulador
+    showScenario(0);
+  </script>
+</body>
+</html>

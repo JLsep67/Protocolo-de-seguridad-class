@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mini Quiz: Ciberseguridad</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+      body { font-family: 'Inter', sans-serif; }
+      .quiz-transition {
+        transition: opacity 0.3s ease-in-out;
+      }
+    </style>
+</head>
+<body class="bg-bg-light text-dark font-sans min-h-screen">
+  <!-- Botón de regreso -->
+  <div class="fixed top-4 right-4">
+    <a href="index.html" class="bg-blue-600 hover:bg-gray-500 text-white font-bold py-3 px-6 rounded-lg transition-colors duration-300 shadow-md">
+      ← Volver al Menú
+    </a>
+  </div>
+
+  <div class="container mx-auto px-4 py-8">
+    <div class="bg-white rounded-lg shadow-lg p-8 max-w-2xl mx-auto">
+      <h1 class="text-2xl font-bold text-primary mb-6 text-center">Mini Quiz: ¿Cuánto sabes de Ciberseguridad?</h1>
+      
+      <!-- Contador de preguntas -->
+      <div class="mb-4 text-center text-secondary">
+        Pregunta <span id="currentQuestion">1</span> de 6
+      </div>
+
+      <!-- Progreso -->
+      <div class="w-full bg-gray-200 rounded-full h-2.5 mb-6">
+        <div id="progressBar" class="bg-primary h-2.5 rounded-full" style="width: 16.66%"></div>
+      </div>
+
+      <form id="quizForm" class="space-y-6">
+        <div id="questionContainer" class="quiz-transition">
+          <!-- Las preguntas se cargarán aquí dinámicamente -->
+        </div>
+
+        <!-- Indicador de pregunta saltada -->
+        <div id="skippedIndicator" class="hidden mb-4 p-3 bg-yellow-100 text-yellow-700 rounded-lg">
+          Esta pregunta fue saltada anteriormente
+          <button type="button" id="removeSkipButton" class="ml-2 text-blue-600 hover:text-gray-500 underline">
+            Quitar marca de saltada
+          </button>
+        </div>
+
+        <div class="flex flex-col space-y-4">
+          <!-- Botones de navegación principal -->
+          <div class="flex space-x-4">
+            <button type="button" id="prevButton" class="bg-blue-600 hover:bg-gray-500 text-white font-bold py-3 px-6 rounded-lg w-1/2 hidden transition-colors duration-300 shadow-md">
+              ← Anterior
+            </button>
+            <button type="button" id="nextButton" class="bg-blue-600 hover:bg-gray-500 text-white font-bold py-3 px-6 rounded-lg w-full transition-colors duration-300 shadow-md">
+              Siguiente →
+            </button>
+          </div>
+
+          <!-- Botón de saltar -->
+          <button type="button" id="skipButton" class="bg-gray-200 hover:bg-gray-300 text-gray-700 font-bold py-2 px-4 rounded-lg transition-colors duration-300">
+            Saltar pregunta ↷
+          </button>
+        </div>
+
+        <!-- Botón finalizar (inicialmente oculto) -->
+        <button type="button" id="finishButton" class="bg-blue-600 hover:bg-gray-500 text-white font-bold py-3 px-6 rounded-lg w-full hidden transition-colors duration-300 shadow-md mt-4">
+          Terminar Cuestionario
+        </button>
+        
+        <!-- Lista de preguntas saltadas -->
+        <div id="skippedQuestions" class="mt-4 hidden">
+          <h3 class="font-bold text-gray-700 mb-2">Preguntas saltadas:</h3>
+          <div id="skippedList" class="space-y-2">
+            <!-- Las preguntas saltadas se mostrarán aquí -->
+          </div>
+        </div>
+      </form>
+
+      <div id="result" class="mt-6 text-center font-bold text-lg"></div>
+    </div>
+  </div>
+
+  <script>
+    // Banco de preguntas
+    const questions = [
+      {
+        question: "¿Qué es el phishing?",
+        options: [
+          { value: "a", text: "Un tipo de contraseña segura" },
+          { value: "b", text: "Un engaño para obtener datos personales" },
+          { value: "c", text: "Un software de protección" },
+          { value: "d", text: "Una red social segura" }
+        ],
+        correct: "b"
+      },
+      {
+        question: "¿Por qué es importante el doble factor de autenticación (2FA)?",
+        options: [
+          { value: "a", text: "Hace el acceso más rápido" },
+          { value: "b", text: "Agrega una capa extra de seguridad" },
+          { value: "c", text: "Permite compartir contraseñas" },
+          { value: "d", text: "Reduce el consumo de datos" }
+        ],
+        correct: "b"
+      },
+      {
+        question: "¿Qué debes hacer antes de instalar una app?",
+        options: [
+          { value: "a", text: "Dar todos los permisos" },
+          { value: "b", text: "Leer los permisos y opiniones" },
+          { value: "c", text: "Ignorar las actualizaciones" },
+          { value: "d", text: "Desinstalar otras apps" }
+        ],
+        correct: "b"
+      },
+      {
+        question: "¿Cuál es una buena práctica para contraseñas?",
+        options: [
+          { value: "a", text: "Usar la misma en todas partes" },
+          { value: "b", text: "Compartirla con amigos confiables" },
+          { value: "c", text: "Usar combinaciones de números y letras" },
+          { value: "d", text: "Guardarla en un papel visible" }
+        ],
+        correct: "c"
+      },
+      {
+        question: "¿Qué hacer si recibes un correo sospechoso?",
+        options: [
+          { value: "a", text: "Abrirlo para ver qué es" },
+          { value: "b", text: "Reenviar a todos tus contactos" },
+          { value: "c", text: "Hacer clic en los enlaces" },
+          { value: "d", text: "Marcarlo como spam y eliminarlo" }
+        ],
+        correct: "d"
+      },
+      {
+        question: "¿Por qué son importantes las actualizaciones de seguridad?",
+        options: [
+          { value: "a", text: "Solo ocupan espacio" },
+          { value: "b", text: "Corrigen vulnerabilidades" },
+          { value: "c", text: "Hacen más lento el dispositivo" },
+          { value: "d", text: "Son opcionales" }
+        ],
+        correct: "b"
+      },
+      {
+        question: "¿Qué es un backup o copia de seguridad?",
+        options: [
+          { value: "a", text: "Un virus informático" },
+          { value: "b", text: "Una contraseña maestra" },
+          { value: "c", text: "Una copia de datos importantes" },
+          { value: "d", text: "Un tipo de red social" }
+        ],
+        correct: "c"
+      },
+      {
+        question: "¿Cuál es una señal de posible estafa online?",
+        options: [
+          { value: "a", text: "Ofertas demasiado buenas" },
+          { value: "b", text: "Páginas con certificado SSL" },
+          { value: "c", text: "Sitios web conocidos" },
+          { value: "d", text: "Precios normales" }
+        ],
+        correct: "a"
+      },
+      {
+        question: "¿Qué es el ransomware?",
+        options: [
+          { value: "a", text: "Un antivirus gratuito" },
+          { value: "b", text: "Un programa que secuestra datos" },
+          { value: "c", text: "Una red social segura" },
+          { value: "d", text: "Un tipo de contraseña" }
+        ],
+        correct: "b"
+      },
+      {
+        question: "¿Cómo proteger una red WiFi?",
+        options: [
+          { value: "a", text: "Dejándola abierta" },
+          { value: "b", text: "Usando WEP" },
+          { value: "c", text: "Con contraseña WPA3" },
+          { value: "d", text: "Apagando el router" }
+        ],
+        correct: "c"
+      },
+      {
+        question: "¿Qué es el phishing por SMS (smishing)?",
+        options: [
+          { value: "a", text: "Un servicio de mensajería" },
+          { value: "b", text: "Estafas por mensaje de texto" },
+          { value: "c", text: "Una app de seguridad" },
+          { value: "d", text: "Un tipo de backup" }
+        ],
+        correct: "b"
+      },
+      {
+        question: "¿Qué es un gestor de contraseñas?",
+        options: [
+          { value: "a", text: "Una red social" },
+          { value: "b", text: "Una app de mensajería" },
+          { value: "c", text: "Un programa para guardar contraseñas" },
+          { value: "d", text: "Un tipo de virus" }
+        ],
+        correct: "c"
+      },
+      {
+        question: "¿Qué es la autenticación biométrica?",
+        options: [
+          { value: "a", text: "Usar solo números" },
+          { value: "b", text: "Identificación por huella o rostro" },
+          { value: "c", text: "Una contraseña especial" },
+          { value: "d", text: "Un tipo de virus" }
+        ],
+        correct: "b"
+      },
+      {
+        question: "¿Qué es el navegación privada?",
+        options: [
+          { value: "a", text: "No guarda historial local" },
+          { value: "b", text: "Oculta todo en internet" },
+          { value: "c", text: "Una VPN gratuita" },
+          { value: "d", text: "Un antivirus" }
+        ],
+        correct: "a"
+      },
+      {
+        question: "¿Qué son las cookies en internet?",
+        options: [
+          { value: "a", text: "Virus informáticos" },
+          { value: "b", text: "Archivos de seguimiento web" },
+          { value: "c", text: "Programas de seguridad" },
+          { value: "d", text: "Contraseñas guardadas" }
+        ],
+        correct: "b"
+      }
+    ];
+
+    // Variables globales
+    let currentQuestionIndex = 0;
+    let selectedQuestions = [];
+    let userAnswers = {};
+    let score = 0;
+    let skippedQuestions = new Set(); // Conjunto para rastrear preguntas saltadas
+
+    // Elementos del DOM
+    const questionContainer = document.getElementById('questionContainer');
+    const prevButton = document.getElementById('prevButton');
+    const nextButton = document.getElementById('nextButton');
+    const finishButton = document.getElementById('finishButton');
+    const progressBar = document.getElementById('progressBar');
+    const currentQuestionSpan = document.getElementById('currentQuestion');
+
+    // Inicializar el quiz
+    function initializeQuiz() {
+      // Mezclar y seleccionar 6 preguntas aleatorias
+      selectedQuestions = [...questions].sort(() => Math.random() - 0.5).slice(0, 6);
+      showQuestion(0);
+    }
+
+    // Mostrar pregunta actual
+    function showQuestion(index) {
+      const question = selectedQuestions[index];
+      questionContainer.style.opacity = '0';
+      
+      setTimeout(() => {
+        questionContainer.innerHTML = `
+          <div>
+            <label class="block font-bold mb-4">${question.question}</label>
+            <div class="space-y-2">
+              ${question.options.map(option => `
+                <label class="block">
+                  <input type="radio" name="q${index}" value="${option.value}" 
+                    ${userAnswers[index] === option.value ? 'checked' : ''} 
+                    class="mr-2">
+                  ${option.text}
+                </label>
+              `).join('')}
+            </div>
+          </div>
+        `;
+        questionContainer.style.opacity = '1';
+      }, 300);
+
+      // Actualizar navegación
+      updateNavigation();
+      updateProgress();
+    }
+
+    // Actualizar navegación
+    function updateNavigation() {
+      prevButton.classList.toggle('hidden', currentQuestionIndex === 0);
+      nextButton.classList.toggle('hidden', currentQuestionIndex === 5);
+      finishButton.classList.toggle('hidden', currentQuestionIndex !== 5);
+      
+      // Actualizar indicador de pregunta saltada
+      const skippedIndicator = document.getElementById('skippedIndicator');
+      skippedIndicator.classList.toggle('hidden', !skippedQuestions.has(currentQuestionIndex));
+
+      // Mostrar/ocultar lista de preguntas saltadas
+      const skippedQuestionsDiv = document.getElementById('skippedQuestions');
+      skippedQuestionsDiv.classList.toggle('hidden', skippedQuestions.size === 0);
+
+      // Actualizar lista de preguntas saltadas
+      if (skippedQuestions.size > 0) {
+        const skippedList = document.getElementById('skippedList');
+        skippedList.innerHTML = Array.from(skippedQuestions).map(index => `
+          <div class="flex items-center justify-between bg-gray-100 p-2 rounded">
+            <span>Pregunta ${index + 1}</span>
+            <button onclick="goToQuestion(${index})" class="text-blue-600 hover:text-gray-500">
+              Ir a pregunta
+            </button>
+          </div>
+        `).join('');
+      }
+
+      nextButton.textContent = currentQuestionIndex < 5 ? 'Siguiente →' : 'Finalizar';
+    }
+
+    // Función para saltar pregunta
+    function skipQuestion() {
+      skippedQuestions.add(currentQuestionIndex);
+      if (currentQuestionIndex < 5) {
+        currentQuestionIndex++;
+        showQuestion(currentQuestionIndex);
+      }
+    }
+
+    // Función para ir a una pregunta específica
+    function goToQuestion(index) {
+      currentQuestionIndex = index;
+      showQuestion(index);
+    }
+
+    // Función para quitar marca de saltada
+    function removeSkip() {
+      skippedQuestions.delete(currentQuestionIndex);
+      updateNavigation();
+    }
+
+    // Actualizar barra de progreso
+    function updateProgress() {
+      const progress = ((currentQuestionIndex + 1) / 6) * 100;
+      progressBar.style.width = `${progress}%`;
+      currentQuestionSpan.textContent = currentQuestionIndex + 1;
+    }
+
+    // Eventos de navegación
+    prevButton.addEventListener('click', () => {
+      if (currentQuestionIndex > 0) {
+        currentQuestionIndex--;
+        showQuestion(currentQuestionIndex);
+      }
+    });
+
+    nextButton.addEventListener('click', () => {
+      // Guardar respuesta actual
+      const selected = document.querySelector(`input[name="q${currentQuestionIndex}"]:checked`);
+      if (selected) {
+        userAnswers[currentQuestionIndex] = selected.value;
+        // Si la pregunta estaba marcada como saltada y se respondió, quitar la marca
+        skippedQuestions.delete(currentQuestionIndex);
+      }
+
+      if (currentQuestionIndex < 5) {
+        currentQuestionIndex++;
+        showQuestion(currentQuestionIndex);
+      }
+    });
+
+    // Evento para el botón de saltar
+    document.getElementById('skipButton').addEventListener('click', skipQuestion);
+
+    // Evento para quitar marca de saltada
+    document.getElementById('removeSkipButton').addEventListener('click', removeSkip);
+
+    finishButton.addEventListener('click', () => {
+      // Guardar última respuesta si existe
+      const selected = document.querySelector(`input[name="q${currentQuestionIndex}"]:checked`);
+      if (selected) {
+        userAnswers[currentQuestionIndex] = selected.value;
+      }
+
+      // Calcular puntuación
+      score = 0;
+      Object.keys(userAnswers).forEach(index => {
+        if (userAnswers[index] === selectedQuestions[index].correct) {
+          score++;
+        }
+      });
+
+      // Mostrar resultado
+      const result = document.getElementById('result');
+      const percentage = (score / 6) * 100;
+      
+      let message, className;
+      if (percentage === 100) {
+        message = '¡Perfecto! Eres un experto en ciberseguridad. 🏆';
+        className = 'text-primary';
+      } else if (percentage >= 80) {
+        message = '¡Excelente! Tienes muy buenos conocimientos. 🌟';
+        className = 'text-primary';
+      } else if (percentage >= 60) {
+        message = '¡Bien! Pero aún puedes mejorar. 💪';
+        className = 'text-accent';
+      } else {
+        message = 'Sigue aprendiendo y refuerza tus conocimientos. 📚';
+        className = 'text-secondary';
+      }
+
+      result.innerHTML = `
+        <div class="p-6 rounded-lg bg-light">
+          <h3 class="text-xl font-bold ${className} mb-2">
+            Has completado el quiz
+          </h3>
+          <p class="text-lg mb-4">
+            Puntuación: ${score} de 6 (${percentage}%)
+          </p>
+          <p class="text-lg ${className}">
+            ${message}
+          </p>
+          <button onclick="location.reload()" class="mt-4 bg-blue-600 hover:bg-gray-500 text-white font-bold py-3 px-6 rounded-lg transition-colors duration-300 shadow-md">
+            Intentar de nuevo
+          </button>
+        </div>
+      `;
+
+      // Ocultar el formulario
+      document.getElementById('quizForm').style.display = 'none';
+    });
+
+    // Iniciar el quiz
+    initializeQuiz();
+  </script>
+</body>
+</html>
